@@ -1,0 +1,57 @@
+---
+Name: rag-di
+---
+SilverStripe\Core\Injector\Injector:
+  PDO:
+    class: Smindel\Silverstripe\Rag\Store\RagPdo
+    constructor:
+      - '`SS_DATABASE_SERVER`'
+      - '`SS_DATABASE_PORT`'
+      - '`SS_DATABASE_NAME`'
+      - '`SS_DATABASE_USERNAME`'
+      - '`SS_DATABASE_PASSWORD`'
+  Smindel\Rag\Store\VectorStoreInterface:
+    class: Smindel\Rag\Store\MariaDbVectorStore
+    constructor:
+      - '%$PDO'
+  Smindel\Rag\Conversation\ConversationStoreInterface:
+    class: Smindel\Rag\Conversation\MariaDbConversationStore
+    constructor:
+      - '%$PDO'
+  Smindel\Rag\Embedding\EmbedderInterface:
+    # class: Smindel\Rag\Embedding\OllamaEmbedder
+    class: Smindel\Rag\Embedding\LiteLlmEmbedder
+    constructor:
+      - '`RAG_EMBEDDER_URL`'
+      - '`RAG_EMBEDDER_MODEL`'
+      - '`RAG_EMBEDDER_KEY`'
+  Smindel\Rag\Api\DocumentsGateway:
+    constructor:
+      - '%$Smindel\Rag\Store\VectorStoreInterface'
+      - '%$Smindel\Rag\Embedding\EmbedderInterface'
+      - '%$Smindel\Rag\Chunking\HeadingAwareChunker'
+  Smindel\Rag\Retrieval\Retriever:
+    constructor:
+      - '%$Smindel\Rag\Embedding\EmbedderInterface'
+      - '%$Smindel\Rag\Store\VectorStoreInterface'
+  Smindel\Rag\Llm\LlmInterface:
+    # class: Smindel\Rag\Llm\OllamaClient
+    class: Smindel\Rag\Llm\LiteLlmClient
+    constructor:
+      - '`RAG_CHAT_URL`'
+      - '`RAG_CHAT_MODEL`'
+      - '`RAG_CHAT_KEY`'
+  Smindel\Rag\Conversation\QueryCondenser:
+    constructor:
+      - '%$Smindel\Rag\Llm\LlmInterface'
+  Smindel\Rag\Api\AskGateway:
+    constructor:
+      - '%$Smindel\Rag\Retrieval\Retriever'
+      - '%$Smindel\Rag\Context\ContextBuilder'
+      - '%$Smindel\Rag\Llm\LlmInterface'
+      - '%$Smindel\Rag\Answer\AnswerParser'
+      - 5
+      - 0
+      - '%$Smindel\Rag\Conversation\ConversationStoreInterface'
+      - '%$Smindel\Rag\Conversation\QueryCondenser'
+      - 1

@@ -1,0 +1,21 @@
+{
+    "name": "smindel/silverstripe-rag",
+    "description": "Silverstripe Retrieval-Augmented Generation (AI) client",
+    "keywords": ["Silverstripe", "AI", "RAG", "Retrieval-Augmented Generation"],
+    "type": "library",
+    "require": {
+        "smindel/rag": "^1.0"
+    },
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Smindel\\Silverstripe\\Rag\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Andreas Piening",
+            "email": "andypiening@pm.me"
+        }
+    ]
+}

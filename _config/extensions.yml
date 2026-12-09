@@ -1,0 +1,12 @@
+---
+Name: silverstripe-rag-extensions
+---
+SilverStripe\Dev\Command\DbBuild:
+  extensions:
+    - Smindel\Silverstripe\Rag\Extension\VectorStoreBuild
+SilverStripe\CMS\Model\SiteTree:
+  extensions:
+    - Smindel\Silverstripe\Rag\Extension\ContentProviderExtension
+SilverStripe\Assets\File:
+  extensions:
+    - Smindel\Silverstripe\Rag\Extension\ContentProviderExtension

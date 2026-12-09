@@ -1,0 +1,8 @@
+---
+Name: silverstripe-rag-routes
+After:
+  - '#coreroutes'
+---
+SilverStripe\Control\Director:
+  rules:
+    ask: Smindel\Silverstripe\Rag\Controller\RagController
